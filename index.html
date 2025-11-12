@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Currículum de Gael Emmanuel Vallés Yañez — Desarrollador web y análisis de datos. Portafolio, experiencia y contacto.">
+  <meta name="theme-color" content="#0b7285">
+  <title>Gael V. Yañez — Currículum</title>
+
+  <!-- Tipografía -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --primary:#0b7285;
+      --accent:#06b6d4;
+      --glass: rgba(255,255,255,0.6);
+      --radius:12px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body {
+      margin:0;
+      font-family: "Inter", Arial, sans-serif;
+      background: linear-gradient(180deg,#eef7fb 0%, var(--bg) 50%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+      border-radius:16px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      padding:28px;
+      background: linear-gradient(180deg, rgba(6,182,212,0.08), rgba(11,114,133,0.03));
+      border-right:1px solid rgba(15,23,42,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .profile{
+      text-align:center;
+    }
+    .profile img{
+      width:140px;
+      height:140px;
+      object-fit:cover;
+      border-radius:18px;
+      border:4px solid rgba(255,255,255,0.6);
+      box-shadow: 0 8px 20px rgba(11,114,133,0.08);
+    }
+    h1{
+      margin:10px 0 2px;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+    .role{ color:var(--muted); font-size:13px; margin:0 0 6px;}
+    .contact { font-size:14px; color:var(--muted); display:flex; flex-direction:column; gap:8px; }
+    .contact a{ color:var(--primary); text-decoration:none; font-weight:600 }
+    .chip{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      background:rgba(6,182,212,0.08);
+      color:var(--primary);
+      border-radius:999px;
+      font-weight:600;
+      font-size:13px;
+      width:max-content;
+      margin-top:8px;
+    }
+
+    /* MAIN CONTENT */
+    main{
+      padding:28px;
+    }
+
+    .section{
+      margin-bottom:20px;
+    }
+    .section h2{
+      font-size:16px;
+      margin:0 0 12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .summary{
+      background:linear-gradient(180deg, rgba(11,114,133,0.03), rgba(6,182,212,0.02));
+      padding:16px;
+      border-radius:10px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    /* SKILLS */
+    .skills{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;}
+    .skill{
+      background:var(--card);
+      padding:12px;
+      border-radius:8px;
+      box-shadow: 0 2px 8px rgba(2,6,23,0.03);
+    }
+    .skill .label{ font-size:13px; color:var(--muted); margin-bottom:8px;}
+    .bar{
+      height:10px;
+      background:#e6eef0;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar > span{
+      display:block;
+      height:100%;
+      background:linear-gradient(90deg,var(--accent),var(--primary));
+      border-radius:inherit;
+    }
+
+    /* EXPERIENCE TIMELINE */
+    .timeline{ display:flex; flex-direction:column; gap:14px;}
+    .job{
+      padding:12px;
+      background:#fff;
+      border-radius:10px;
+      border-left:4px solid rgba(6,182,212,0.18);
+      box-shadow: 0 6px 16px rgba(2,6,23,0.03);
+    }
+    .job h3{ margin:0 0 4px; font-size:15px }
+    .job .meta{ font-size:13px; color:var(--muted); margin-bottom:8px;}
+    .job p{ margin:0; color:var(--muted); font-size:14px; line-height:1.4;}
+
+    /* PROJECTS */
+    .projects{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+    .card{
+      background:var(--card);
+      padding:12px;
+      border-radius:10px;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow: 0 12px 30px rgba(2,6,23,0.06); }
+    .card h4{ margin:0 0 8px; font-size:14px; }
+    .card p{ margin:0; color:var(--muted); font-size:13px; }
+
+    /* MEDIA / GALLERY */
+    .gallery{ display:flex; gap:10px; flex-wrap:wrap; }
+    .gallery img{ width:100px; height:100px; object-fit:cover; border-radius:8px; border:1px solid rgba(15,23,42,0.04); }
+
+    .video-wrapper{
+      position:relative;
+      padding-top:56.25%;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+    }
+    .video-wrapper iframe{
+      position:absolute; inset:0; width:100%; height:100%; border:0;
+    }
+
+    /* NEW: gallery grid + lightbox + video card */
+    .gallery-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px; align-items:start; }
+    .thumb{ background:var(--card); border-radius:10px; overflow:hidden; padding:0; border:0; cursor:pointer; box-shadow:0 8px 20px rgba(2,6,23,0.04); position:relative; }
+    .thumb img{ width:100%; height:160px; object-fit:cover; display:block; }
+    .thumb .caption{ padding:8px; font-size:13px; color:var(--muted); text-align:center; }
+
+    .video-card{ background:linear-gradient(180deg, rgba(11,114,133,0.03), rgba(6,182,212,0.02)); padding:12px; border-radius:10px; display:flex; gap:12px; align-items:center; }
+    .video-preview{ position:relative; display:block; width:100%; border:0; padding:0; background:transparent; cursor:pointer; }
+    .video-preview img{ width:100%; height:200px; object-fit:cover; border-radius:8px; display:block; }
+    .video-preview .play{ position:absolute; inset:auto auto 12px 12px; right:12px; bottom:12px; background:var(--primary); color:#fff; padding:10px 14px; border-radius:999px; font-weight:700; box-shadow:0 8px 20px rgba(11,114,133,0.12); }
+
+    /* overlay / modal */
+    .overlay{ position:fixed; inset:0; background:rgba(2,6,23,0.6); display:flex; align-items:center; justify-content:center; padding:20px; z-index:60; opacity:0; pointer-events:none; transition:opacity .18s ease; }
+    .overlay[aria-hidden="false"]{ opacity:1; pointer-events:auto; }
+    .overlay .content{ max-width:960px; width:100%; max-height:90vh; background:var(--card); border-radius:10px; overflow:hidden; position:relative; }
+    .overlay .content img{ width:100%; height:auto; display:block; }
+    .overlay .close{ position:absolute; top:8px; right:8px; background:rgba(255,255,255,0.9); border:0; border-radius:6px; padding:6px 8px; cursor:pointer; font-size:18px; }
+
+    @media (max-width:900px){
+      .gallery-grid{ grid-template-columns: repeat(2,1fr); }
+    }
+
+      </style>
+</head>
+<body>
+  <div class="wrap" role="document" aria-label="Currículum de Gael Emmanuel Vallés Yañez">
+    <aside class="sidebar" aria-labelledby="profile-name">
+      <div class="profile">
+        <img src="assets/yo.jpeg" alt="Foto de Gael Emmanuel Vallés Yañez" loading="lazy">
+        <h1 id="profile-name">Gael Emmanuel Vallés Yañez</h1>
+        <p class="role">Estudiante de Ingeniería en Sistemas Computacionales</p>
+        <div class="chip" aria-hidden="true">Desarrollo Web • Análisis de Datos</div>
+      </div>
+
+      <div class="contact" aria-label="Información de contacto">
+        <div><strong>Email:</strong> <a href="mailto:gael@example.com">yanezgael576@gmail.com</a></div>
+        <div><strong>Tel:</strong> <a href="tel:+526183012956">+52 618 301 29 56</a></div>
+        <div><strong>Ubicación:</strong> Durango, Durango, México</div>
+        <div style="margin-top:8px">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+        <div style="margin-top:12px">
+          <a href="resume.pdf" class="chip" download>Descargar CV (PDF)</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="section summary" aria-labelledby="sobre-mi">
+        <h2 id="sobre-mi">Sobre mí</h2>
+        <p>Estudiante de ingenieria en desarrollo y gestión de software, tituldo en tecnico superior universitario en tecnologias de la información y aplicaciones multiplataforma enfocado en la creación de soluciones web inteligentes. Me especializo en desarrollo Back-End y analisis de datos. Actualmente estoy en cursos especializados de ingenieria de datos para solidificar mis conocimientos. Busco un rol donde pueda aplicar mi habilidad para gestionar la logica de los sistemas y la información que se us en ellos, además de contribuir a proyectos reales en un equipo dinámico.</p>
+      </section>
+
+      <section class="section" aria-labelledby="skills">
+        <h2 id="skills">Habilidades</h2>
+        <div class="skills" role="list">
+          <div class="skill" role="listitem">
+            <div class="label">HTML & CSS</div>
+            <div class="bar" aria-hidden="true"><span style="width:92%"></span></div>
+          </div>
+          <div class="skill" role="listitem">
+            <div class="label">JavaScript / TypeScript</div>
+            <div class="bar"><span style="width:85%"></span></div>
+          </div>
+          <div class="skill" role="listitem">
+            <div class="label">React / Frontend</div>
+            <div class="bar"><span style="width:78%"></span></div>
+          </div>
+          <div class="skill" role="listitem">
+            <div class="label">Python & ML</div>
+            <div class="bar"><span style="width:70%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="experiencia">
+        <h2 id="experiencia">Experiencia</h2>
+        <div class="timeline">
+          <article class="job" aria-labelledby="job-1">
+            <h3 id="job-1">Prácticas — Desarrollo Web</h3>
+            <div class="meta">Empresa Ejemplo · Ene 2024 — Jun 2024</div>
+            <p>Participé en el desarrollo frontend de una aplicación interna usando React y APIs REST. Implementé componentes reutilizables y mejoré la accesibilidad del producto.</p>
+          </article>
+
+          <article class="job" aria-labelledby="job-2">
+            <h3 id="job-2">Proyecto Universitario — Sistema de Recomendación</h3>
+            <div class="meta">Universidad · Sep 2023 — Dic 2023</div>
+            <p>Diseñé un prototipo de recomendador basado en contenido para cursos, usando Python y scikit-learn. Documenté el proceso y presenté resultados con métricas básicas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="proyectos">
+        <h2 id="proyectos">Proyectos destacados</h2>
+        <div class="projects">
+          <div class="card">
+            <h4>Portafolio Web</h4>
+            <p>Portafolio personal con proyectos, blog y sección de contacto. Implementado con HTML, CSS y JavaScript.</p>
+          </div>
+          <div class="card">
+            <h4>Chatbot IA</h4>
+            <p>Prototipo de chatbot para atención estudiantil usando modelos preentrenados y Flask como backend.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="media">
+        <h2 id="media">Galería y video</h2>
+
+        <!-- Galería vertical (usa scroll de la página). Cada imagen usa fallback inline si el archivo no existe) -->
+        <div class="gallery-grid" aria-label="Galería de imágenes" style="grid-template-columns:1fr; gap:14px;">
+          <button class="thumb" data-full="assets/yo.jpeg" aria-haspopup="dialog" aria-controls="lightbox" title="Abrir foto profesional">
+            <img src="assets/yo.jpeg" alt="Foto profesional" loading="lazy"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f3f4f6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236b7280%22 font-family=%22sans-serif%22 font-size=%2220%22>No+image</text></svg>';">
+            <div class="caption">Foto profesional</div>
+          </button>
+
+          <button class="thumb" data-full="assets/yo2.jpeg" aria-haspopup="dialog" aria-controls="lightbox" title="Abrir retrato">
+            <img src="assets/yo2.jpeg" alt="Retrato" loading="lazy"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f3f4f6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236b7280%22 font-family=%22sans-serif%22 font-size=%2220%22>No+image</text></svg>';">
+            <div class="caption">Retrato</div>
+          </button>
+
+          <button class="thumb" data-full="assets/yo3.jpeg" aria-haspopup="dialog" aria-controls="lightbox" title="Abrir graduación">
+            <img src="assets/yo3.jpeg" alt="Graduación" loading="lazy"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23f3f4f6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%236b7280%22 font-family=%22sans-serif%22 font-size=%2220%22>No+image</text></svg>';">
+            <div class="caption">Graduación</div>
+          </button>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <!-- Video inline responsivo (se muestra en la página; también mantiene modal como opción) -->
+        <div class="video-card" aria-label="Video de presentación" style="flex-direction:column; gap:8px;">
+          <div style="font-size:13px; color:var(--muted)">Video de presentación</div>
+          <div class="video-wrapper" id="inline-video-wrap" title="Video de presentación">
+            <!-- src se asigna desde JS para construir embed desde watch?v=... -->
+            <iframe id="inline-video" src="" title="Video de presentación" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div style="font-size:13px; color:var(--muted); margin-top:8px;">Si prefieres, haz clic en la imagen para abrirla en visor.</div>
+        </div>
+        <div style="height:8px"></div>
+        <!-- Mantengo modal/lightbox (sin cambios principales) -->
+        <div id="lightbox" class="overlay" role="dialog" aria-hidden="true" aria-label="Visor de imágenes">
+          <div class="content" role="document">
+            <button class="close" aria-label="Cerrar">&times;</button>
+            <img src="" alt="" id="lightbox-img">
+          </div>
+        </div>
+
+        <div id="video-modal" class="overlay" role="dialog" aria-hidden="true" aria-label="Video de presentación modal">
+          <div class="content" role="document">
+            <button class="close" aria-label="Cerrar">&times;</button>
+            <div class="video-wrapper">
+              <iframe id="video-iframe" src="" title="Video de presentación" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>Portafolio y CV actualizados — Disponible para prácticas y proyectos freelance. • Última actualización: 2025</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+     // ---------- Media: lightbox + video modal (usa el enlace watch?v=...) ----------
+     const YOUTUBE_WATCH = 'https://www.youtube.com/watch?v=aJZdjaFWgKo';
+     function getYouTubeEmbed(url){
+       try{
+         const u = new URL(url);
+         const id = u.searchParams.get('v') || u.pathname.split('/').pop();
+         return id ? `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1` : null;
+       }catch(e){
+         return null;
+       }
+     }
+ 
+     const thumbs = document.querySelectorAll('.thumb');
+     const lightbox = document.getElementById('lightbox');
+     const lightboxImg = document.getElementById('lightbox-img');
+     const videoModal = document.getElementById('video-modal');
+     const videoIframe = document.getElementById('video-iframe');
+    const openVideoBtn = null; // ya no hay botón separado
+     const embedUrl = getYouTubeEmbed(YOUTUBE_WATCH);
+     const inlineVideo = document.getElementById('inline-video');
+ 
+     thumbs.forEach(btn => {
+       btn.addEventListener('click', () => {
+         const src = btn.getAttribute('data-full') || btn.querySelector('img').src;
+         lightboxImg.src = src;
+         lightboxImg.alt = btn.querySelector('.caption')?.textContent || 'Imagen';
+         lightbox.setAttribute('aria-hidden', 'false');
+         lightbox.querySelector('.close').focus();
+       });
+     });
+ 
+    // Inserta el iframe inline si hay embed válido; no autoplay para que no moleste al reclutador
+    if (embedUrl && inlineVideo) {
+      inlineVideo.src = embedUrl;
+    } else {
+      const wrap = document.getElementById('inline-video-wrap');
+      if (wrap) wrap.innerHTML = '<div style="padding:12px; color:var(--muted)">No se pudo cargar el video. Comprueba la URL.</div>';
+    }
+ 
+     // Cerrar modales con botón o Esc; limpiar iframe cuando se cierra
+     document.querySelectorAll('.overlay .close').forEach(btn => {
+       btn.addEventListener('click', (e) => {
+         const overlay = e.target.closest('.overlay');
+         overlay.setAttribute('aria-hidden', 'true');
+         if (overlay === videoModal) videoIframe.src = '';
+       });
+     });
+ 
+     document.addEventListener('keydown', (e) => {
+       if (e.key === 'Escape') {
+         document.querySelectorAll('.overlay[aria-hidden="false"]').forEach(ov => {
+           ov.setAttribute('aria-hidden', 'true');
+           if (ov === videoModal) videoIframe.src = '';
+         });
+       }
+     });
+ 
+     // Cerrar si se hace clic fuera del contenido (overlay)
+     [lightbox, videoModal].forEach(ov => {
+       if (!ov) return;
+       ov.addEventListener('click', (e) => {
+         if (e.target === ov) {
+           ov.setAttribute('aria-hidden', 'true');
+           if (ov === videoModal) videoIframe.src = '';
+         }
+       });
+     });
+     // -------------------------------------------------------------------------------
+    </script>
+  </body>
+ </html>
